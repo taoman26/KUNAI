@@ -13,6 +13,8 @@ internal static class X11Native
     public const int Expose = 12;
     public const int DestroyNotify = 17;
     public const int ConfigureNotify = 22;
+    public const int ReparentNotify = 21;
+    public const long NoEventMask = 0;
 
     public const long ButtonPressMask = 1L << 2;
     public const long ExposureMask = 1L << 15;

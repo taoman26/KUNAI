@@ -108,3 +108,43 @@ public class TrayTests
         Assert.EndsWith("icon_tray_connected.png", TrayPolicy.IconFor(ConnectionState.Connected).AbsolutePath);
     }
 }
+
+public class TrayMenuPlacementTests
+{
+    private static readonly Avalonia.PixelRect Area = new(0, 26, 1920, 1054); // 上に 26px のパネル
+    private static readonly Avalonia.PixelSize Menu = new(170, 112);
+
+    [Fact]
+    public void TopPanel_OpensBelowTheCursor_InsideTheWorkingArea()
+    {
+        // Xfce のトレイ(画面上端)で右クリック: カーソルはパネル内(作業領域の外)なので、作業領域の上端に合わせる。
+        var p = KUNAI.UI.Tray.TrayMenuPlacement.Calculate(new Avalonia.PixelPoint(1635, 13), Menu, Area);
+
+        Assert.Equal(new Avalonia.PixelPoint(1635, 26), p);
+    }
+
+    [Fact]
+    public void BottomPanel_OpensAboveTheCursor()
+    {
+        var area = new Avalonia.PixelRect(0, 0, 1920, 1040);
+        var p = KUNAI.UI.Tray.TrayMenuPlacement.Calculate(new Avalonia.PixelPoint(1800, 1060), Menu, area);
+
+        Assert.Equal(new Avalonia.PixelPoint(1750, 1040 - 112), p);
+    }
+
+    [Fact]
+    public void NearTheRightEdge_ShiftsLeft()
+    {
+        var p = KUNAI.UI.Tray.TrayMenuPlacement.Calculate(new Avalonia.PixelPoint(1900, 13), Menu, Area);
+
+        Assert.Equal(1920 - 170, p.X);
+    }
+
+    [Fact]
+    public void NeverLeavesTheWorkingAreaOnTheLeftOrTop()
+    {
+        var p = KUNAI.UI.Tray.TrayMenuPlacement.Calculate(new Avalonia.PixelPoint(-50, -50), Menu, Area);
+
+        Assert.Equal(new Avalonia.PixelPoint(0, 26), p);
+    }
+}

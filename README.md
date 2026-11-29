@@ -74,6 +74,12 @@ KUNAI_TRAY=none ./KUNAI.UI      # トレイを使わない(閉じるとアプリ
 ```
 
 > Xfce でアイコンが出ないときは、パネルに「通知領域(Status Tray Plugin)」が追加されているか確認してください。
+> また、そのプラグインの設定の項目一覧で「kunai」が非表示(Hidden)になっていないか確認してください。
+>
+> 原因を調べるときは、起動直後のログを見てください。XEmbed 方式では、次のように経過が記録されます。
+> - `XEmbed: tray manager found ...` → `XEmbed: icon embedded in the tray`: トレイへの埋め込みに成功
+> - `XEmbed: no tray manager ...`: XEmbed のトレイが無い(SNI 方式を試します)
+> - `XEmbed: the tray manager did not embed the icon ...`: トレイが埋め込みを受け付けなかった(SNI 方式を試します)
 > Enlightenment では、シェルフに「Systray」ガジェットを追加してください。
 
 ## 多重起動の制限
@@ -214,6 +220,7 @@ Core は Platform を参照せず、抽象(`ISyntheticKeyboard`, `ISystemActions
 | Linux のブラウザ/端末/音量/ロックの外部コマンド | **未検証**(起動コマンドと引数のみテスト) |
 | 実ウィンドウでの操作(マウス・キーボード) | **未検証** |
 | システムトレイのアイコン・メニュー・接続状態の色(Windows / Linux) | **確認済み**(利用者による報告) |
+| Linux XEmbed トレイ(Xfce 4.16 / XRDP): 表示・右クリックメニュー・左クリックで再表示・最小化/閉じるで非表示・接続状態の色・Exit | **確認済み**(開発環境の XRDP セッションで実際に操作して確認) |
 
 ## 既知の制限と今後
 

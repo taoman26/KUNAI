@@ -57,7 +57,19 @@ public partial class App : Application
             }
 
             // 起動時に自動ロード。
-            window.Opened += async (_, _) => await viewModel.InitializeAsync();
+            // Opened はトレイからの再表示のたびにも発生するため、初期化は最初の 1 回だけにする
+            // (繰り返すと、未保存の編集が読み込み直しで消え、入力の受付も二重に始まってしまう)。
+            var initialized = false;
+            window.Opened += async (_, _) =>
+            {
+                if (initialized)
+                {
+                    return;
+                }
+
+                initialized = true;
+                await viewModel.InitializeAsync();
+            };
 
             // 終了時に自動保存してから、改めて終了する。
             var shutdownDone = false;

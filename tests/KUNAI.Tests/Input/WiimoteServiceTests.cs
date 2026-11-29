@@ -172,7 +172,8 @@ public sealed class WiimoteServiceTests : IAsyncDisposable
         await WaitUntilAsync(() => Events().Contains("down:B"), "B pressed");
 
         _transport.Connection.FailNextRead(new IOException("device lost"));
-        await WaitUntilAsync(() => _service.State == ConnectionState.Disconnected, "disconnect");
+        // 状態の変更の直後に通知が発火するため、状態ではなく通知の記録を待つ(状態だけ待つと、通知の記録前に読んでしまう)。
+        await WaitUntilAsync(() => Events().Contains("state:Disconnected"), "disconnect notification");
 
         var events = Events();
         Assert.True(events.IndexOf("up:B") < events.IndexOf("state:Disconnected"),

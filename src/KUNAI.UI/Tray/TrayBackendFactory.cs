@@ -33,7 +33,7 @@ public static class TrayBackendFactory
 
             if (forced is null or "" or "xembed")
             {
-                var xembed = X11TrayBackend.TryCreate(viewModel);
+                var xembed = X11TrayBackend.TryCreate(viewModel, log);
                 if (xembed is not null)
                 {
                     return xembed;
