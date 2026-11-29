@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Threading;
+using KUNAI.Core.Abstractions;
 using KUNAI.Core.Domain;
 using KUNAI.Platform.Linux.Tray;
 using KUNAI.UI.ViewModels;
@@ -25,11 +26,12 @@ public sealed class X11TrayBackend : ITrayBackend
     public string Name => "XEmbed";
 
     /// <summary>トレイへの登録に成功すれば作成して返す。トレイ管理者が無い等で使えなければ null。</summary>
-    public static X11TrayBackend? TryCreate(MainViewModel viewModel)
+    public static X11TrayBackend? TryCreate(MainViewModel viewModel, ILogService log)
     {
         try
         {
             var backend = new X11TrayBackend(viewModel);
+            backend._tray.Diagnostic += (_, message) => log.Add(message);
             backend._tray.LeftClicked += (_, _) =>
                 Dispatcher.UIThread.Post(() => viewModel.ShowWindowCommand.Execute(null));
             backend._tray.MenuRequested += (_, p) =>
