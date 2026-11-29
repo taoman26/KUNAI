@@ -81,6 +81,7 @@ KUNAI_TRAY=none ./KUNAI.UI      # トレイを使わない(閉じるとアプリ
 > - `XEmbed: no tray manager ...`: XEmbed のトレイが無い(SNI 方式を試します)
 > - `XEmbed: the tray manager did not embed the icon ...`: トレイが埋め込みを受け付けなかった(SNI 方式を試します)
 > Enlightenment では、シェルフに「Systray」ガジェットを追加してください(Enlightenment 0.25 のトレイは SNI 方式のみです)。
+> また Enlightenment では、ウィンドウの最小化はトレイに隠れず、通常の最小化になります(Enlightenment が最小化をアプリに伝えないため)。トレイに隠すときは、閉じるボタン(×)を使ってください。
 
 ## 多重起動の制限
 
